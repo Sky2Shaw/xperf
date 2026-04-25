@@ -1,0 +1,9 @@
+{
+  "profile_id": "patch_001_profile",
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "path_cost_model": {"scalar_cycles": 15800, "sync_cycles": 900},
+  "target_metric_diff": {"metric": "scalar_cycles", "baseline": 18200, "candidate": 15800, "delta_pct": -13.2},
+  "confidence": {"level": "medium", "sample_count": 5, "noise_level_pct": 1.4, "is_statistically_significant": true},
+  "verdict": {"target_metric_improved": true, "target_hotspot_hit": true, "bottleneck_shift": "scalar_to_transfer_possible"}
+}

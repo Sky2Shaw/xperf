@@ -1,0 +1,13 @@
+{
+  "task_id": "plan_epoch_001",
+  "type": "plan",
+  "enabled_directions": ["scalar"],
+  "inputs": {
+    "diagnosis": "artifacts/diagnosis/baseline_perf_diagnosis.json",
+    "profile_summary": "artifacts/profiling_summaries/baseline_profile.json",
+    "family_registry": "state/family_registry.json",
+    "summary": "state/summary_latest.json"
+  },
+  "budgets": {"max_families": 2, "max_patch_specs_per_family": 2},
+  "output_plan": "artifacts/plans/plan_epoch_001.json"
+}

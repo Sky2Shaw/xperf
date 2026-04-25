@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>perf-agent report — epoch {{ run_state.epoch_id }}</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 1100px; margin: 2em auto; padding: 0 1em; color: #222; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+  h2 { margin-top: 2em; color: #555; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5em 0; }
+  th, td { border: 1px solid #ddd; padding: 0.4em 0.6em; text-align: left; font-size: 0.9em; }
+  th { background: #f4f4f4; }
+  .status-accepted_final { color: #2a7; font-weight: bold; }
+  .status-accepted_partial_static, .status-accepted_partial_profiled { color: #267; }
+  .status-rejected { color: #a44; }
+  .status-proposed, .status-validated_local { color: #777; }
+  .pill { display: inline-block; padding: 0.1em 0.5em; border-radius: 999px; background: #eef; font-size: 0.8em; }
+</style>
+</head>
+<body>
+<h1>perf-agent — epoch {{ run_state.epoch_id }}</h1>
+
+<p>
+  <strong>Phase:</strong> {{ run_state.phase }} &nbsp;
+  <strong>Enabled directions:</strong>
+  {% for d in run_state.enabled_directions %}<span class="pill">{{ d }}</span>{% endfor %}
+  &nbsp; <strong>Baseline:</strong> <code>{{ run_state.baseline_commit }}</code>
+</p>
+
+<h2>Summary</h2>
+<table>
+  <tr><th>Dominant direction</th><td>{{ summary.dominant_direction }}</td></tr>
+  <tr><th>Dominant hotspot</th><td>{{ summary.dominant_hotspot }}</td></tr>
+  <tr><th>Best family</th><td>{{ summary.best_family }}</td></tr>
+  <tr><th>Active partial patches</th><td>{{ summary.active_partial_patches | join(", ") or "—" }}</td></tr>
+  <tr><th>Recent failures</th><td>{{ summary.recent_failures | join(", ") or "—" }}</td></tr>
+  <tr><th>Next recommendations</th><td>{{ summary.next_recommendations | join("; ") or "—" }}</td></tr>
+</table>
+
+<h2>Families</h2>
+<table>
+  <tr><th>family_id</th><th>direction</th><th>region</th><th>status</th><th>belief</th><th>attempts</th><th>partial(s/p)</th><th>final</th><th>policy</th></tr>
+  {% for f in families.values() %}
+  <tr>
+    <td>{{ f.family_id }}</td><td>{{ f.direction }}</td><td>{{ f.target_region }}</td>
+    <td>{{ f.status }}</td><td>{{ f.belief_by_parent.values() | list | join(", ") }}</td><td>{{ f.attempts }}</td>
+    <td>{{ f.accepted_partial_static }}/{{ f.accepted_partial_profiled }}</td>
+    <td>{{ f.accepted_final }}</td><td>{{ f.next_policy }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Patches</h2>
+<table>
+  <tr><th>patch_id</th><th>family</th><th>action</th><th>region</th><th>status</th></tr>
+  {% for p in patches.values() %}
+  <tr>
+    <td>{{ p.patch_id }}</td><td>{{ p.family_id }}</td><td>{{ p.action }}</td>
+    <td>{{ p.target_region }}</td>
+    <td class="status-{{ p.status }}">{{ p.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Stacks</h2>
+{% if stacks %}
+<table>
+  <tr><th>stack_id</th><th>patches</th><th>status</th></tr>
+  {% for s in stacks.values() %}
+  <tr><td>{{ s.stack_id }}</td><td>{{ s.patches | join(" + ") }}</td><td>{{ s.status }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p><em>No stacks yet.</em></p>
+{% endif %}
+
+</body>
+</html>

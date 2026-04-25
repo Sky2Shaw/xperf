@@ -1,0 +1,24 @@
+{
+  "task_id": "rewrite_patch_001",
+  "type": "rewrite",
+  "enabled_directions": ["scalar"],
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "family_id": "scalar_reduce_addr_calc_v1",
+  "action": "hoist_loop_invariant",
+  "target_region": "calc_offset",
+  "target_metric": "scalar_cycles",
+  "worktree": "worktrees/patch_001",
+  "source_locations": [{"file": "op_kernel/sfa_mla.h", "line_start": 920, "line_end": 980}],
+  "constraints": [
+    "preserve_algorithm_semantics",
+    "do_not_change_tiling",
+    "do_not_change_layout",
+    "do_not_change_parallel_mapping"
+  ],
+  "outputs": {
+    "patch_diff": "artifacts/patches/patch_001/patch.diff",
+    "patch_meta": "artifacts/patches/patch_001/patch_meta.json",
+    "rewrite_summary": "artifacts/patches/patch_001/rewrite_summary.json"
+  }
+}

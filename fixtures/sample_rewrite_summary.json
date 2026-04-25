@@ -1,0 +1,8 @@
+{
+  "patch_id": "patch_001",
+  "status": "applied",
+  "reason": "hoisted loop-invariant base offset",
+  "files_touched": ["op_kernel/sfa_mla.h"],
+  "diff_lines_added": 6,
+  "diff_lines_removed": 2
+}

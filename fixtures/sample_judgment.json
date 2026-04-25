@@ -1,0 +1,16 @@
+{
+  "patch_id": "patch_001",
+  "status": "accepted_partial_static",
+  "reasoning": {
+    "compile_pass": true, "correctness_pass": true,
+    "target_metric_improved": true, "profiled": false,
+    "perf_non_regressive": true, "composable": true
+  },
+  "family_update": {
+    "family_id": "scalar_reduce_addr_calc_v1",
+    "parent_patch_id": "baseline",
+    "belief_score_delta": 0.05,
+    "next_policy": "profile_this_patch_before_stack"
+  },
+  "recommendations": ["run_profile", "keep_in_partial_pool"]
+}

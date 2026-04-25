@@ -1,0 +1,10 @@
+# Profile adapter config. Copy to config/profile_config.yaml.
+# parser:
+#   ascend            -> stub returning parser_status=not_implemented
+#   mock              -> read mock_data JSON file directly
+#   json_passthrough  -> run profile_cmd, parse stdout as ProfileSummary fields
+
+profile_cmd: "ascend-profiler --kernel {kernel_name} --case {benchmark_case} --output {raw_output}"
+parser: "ascend"
+parser_module: ""
+mock_data: ""

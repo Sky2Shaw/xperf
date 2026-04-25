@@ -1,0 +1,19 @@
+{
+  "task_id": "profile_patch_001",
+  "type": "eval_profile",
+  "enabled_directions": ["scalar"],
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "worktree": "worktrees/patch_001",
+  "benchmark_case": "long_seq_decode_case1",
+  "guard_cases": [],
+  "run_compile": false,
+  "run_correctness": false,
+  "run_perf": false,
+  "run_static_reanalysis": false,
+  "run_profile": true,
+  "profile_mode": "direction_focus",
+  "profile_direction": "scalar",
+  "compare_to": "artifacts/profiling_summaries/baseline_profile.json",
+  "outputs": {"eval_result": "artifacts/eval_results/patch_001_profile_unused.json"}
+}

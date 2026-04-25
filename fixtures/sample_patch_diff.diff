@@ -1,0 +1,9 @@
+diff --git a/op_kernel/sfa_mla.h b/op_kernel/sfa_mla.h
+index e69de29..1111111 100644
+--- a/op_kernel/sfa_mla.h
++++ b/op_kernel/sfa_mla.h
+@@ -1 +1,5 @@
++#pragma once
++inline int stub() {
++    return 0;
++}

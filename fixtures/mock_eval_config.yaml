@@ -1,0 +1,6 @@
+compile_cmd: "true"
+correctness_cmd: "true"
+perf_cmd: "cat fixtures/mock_perf_output.json"
+perf_output_parser: "json"
+perf_output_field: "p50_us"
+noise_threshold_pct: 5.0

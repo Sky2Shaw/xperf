@@ -1,0 +1,17 @@
+{
+  "task_id": "eval_patch_001",
+  "type": "eval_profile",
+  "enabled_directions": ["scalar"],
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "worktree": "worktrees/patch_001",
+  "benchmark_case": "long_seq_decode_case1",
+  "guard_cases": ["small_seq_case", "tail_shape_case"],
+  "run_compile": true,
+  "run_correctness": true,
+  "run_perf": true,
+  "run_static_reanalysis": true,
+  "run_profile": false,
+  "compare_to": "artifacts/eval_results/baseline_eval.json",
+  "outputs": {"eval_result": "artifacts/eval_results/patch_001_eval.json"}
+}

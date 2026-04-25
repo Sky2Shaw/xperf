@@ -1,0 +1,14 @@
+{
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "family_id": "scalar_reduce_addr_calc_v1",
+  "action": "hoist_loop_invariant",
+  "target_region": "calc_offset",
+  "target_metric": "scalar_cycles",
+  "files_touched": ["op_kernel/sfa_mla.h"],
+  "touch_fingerprint": ["op_kernel/sfa_mla.h:920-980:calc_offset"],
+  "dependencies": [],
+  "conflicts_with": [],
+  "composability": "high",
+  "risk": "medium"
+}

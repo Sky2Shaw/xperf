@@ -1,0 +1,27 @@
+{
+  "plan_id": "plan_epoch_001",
+  "selected_direction": "scalar",
+  "selection_reason": "scalar dominant",
+  "families": [{
+    "family_id": "scalar_reduce_addr_calc_v1",
+    "direction": "scalar",
+    "target_bottleneck": "addr_calc_overhead",
+    "target_region": "calc_offset",
+    "hypothesis": "Repeated address arithmetic.",
+    "actions": ["hoist_loop_invariant", "cache_common_offset"],
+    "expected_target_metric": "scalar_cycles",
+    "risk": "medium",
+    "composability": "high"
+  }],
+  "patch_specs": [{
+    "patch_id": "patch_001",
+    "family_id": "scalar_reduce_addr_calc_v1",
+    "direction": "scalar",
+    "action": "hoist_loop_invariant",
+    "target_region": "calc_offset",
+    "target_metric": "scalar_cycles",
+    "source_locations": [{"file": "op_kernel/sfa_mla.h", "line_start": 920, "line_end": 980}],
+    "constraints": ["preserve_algorithm_semantics"],
+    "expected_effect": {"target_metric_delta_pct": -5}
+  }]
+}

@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "Region": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "source_locations": {
+          "items": {
+            "$ref": "#/$defs/SourceLocation"
+          },
+          "title": "Source Locations",
+          "type": "array"
+        },
+        "candidate_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "score",
+        "metrics",
+        "source_locations",
+        "candidate_actions"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "SourceLocation": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line_start": {
+          "minimum": 1,
+          "title": "Line Start",
+          "type": "integer"
+        },
+        "line_end": {
+          "minimum": 1,
+          "title": "Line End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "line_start",
+        "line_end"
+      ],
+      "title": "SourceLocation",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "bottleneck_type": {
+      "title": "Bottleneck Type",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/Region"
+      },
+      "title": "Regions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bottleneck_type",
+    "score",
+    "metrics",
+    "regions"
+  ],
+  "title": "DirectionDiagnosis",
+  "type": "object"
+}

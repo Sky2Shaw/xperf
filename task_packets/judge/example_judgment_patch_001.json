@@ -1,0 +1,10 @@
+{
+  "task_id": "judge_patch_001",
+  "type": "judge",
+  "enabled_directions": ["scalar"],
+  "patch_id": "patch_001",
+  "eval_result": "artifacts/eval_results/patch_001_eval.json",
+  "profile_summary": null,
+  "patch_meta": "artifacts/patches/patch_001/patch_meta.json",
+  "output_judgment": "artifacts/judgments/patch_001_judgment.json"
+}

@@ -1,0 +1,17 @@
+{
+  "root": "root",
+  "nodes": {
+    "root": {
+      "node_id": "root",
+      "family_id": "_root_",
+      "parent_patch_id": "baseline",
+      "kind": "closed",
+      "intent": "",
+      "V": 1.0,
+      "children": [],
+      "closed_patches": [],
+      "created_round": 0,
+      "last_updated_round": 0
+    }
+  }
+}

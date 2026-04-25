@@ -1,0 +1,34 @@
+  {
+    "task_id": "perf_opt_template_001",
+    "phase": "baseline_diagnosis",
+    "epoch_id": 0,
+    "baseline_commit": "UNSET_BASELINE_COMMIT",
+    "enabled_directions": [
+      "scalar"
+    ],
+    "current_direction": "scalar",
+    "next_tasks": [
+      "task_packets/diagnose/example_diagnose_baseline_001.json"
+    ],
+    "budgets": {
+      "max_patches_per_epoch": 4,
+      "max_profile_runs_per_epoch": 2,
+      "max_stack_trials_per_epoch": 2,
+      "max_failed_rewrites_per_family": 3,
+      "stagnation_K_rewrite": 3,
+      "stagnation_K_perf": 5
+    },
+    "stop_conditions": {
+      "max_epochs": 10,
+      "stagnation_epochs": 2,
+      "improvement_min_delta_pct": 0.5,
+      "improvement_min_snr": 1.5,
+      "manual_stop": false
+    },
+    "stagnation_tracking": {
+      "best_delta_pct": null,
+      "best_stack_id": null,
+      "last_improvement_epoch": 0,
+      "epochs_since_improvement": 0
+    }
+  }

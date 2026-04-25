@@ -1,0 +1,10 @@
+{
+  "epoch_id": 0,
+  "enabled_directions": ["scalar"],
+  "dominant_direction": "unknown",
+  "dominant_hotspot": "unknown",
+  "best_family": "unknown",
+  "active_partial_patches": [],
+  "recent_failures": [],
+  "next_recommendations": ["run baseline diagnosis"]
+}

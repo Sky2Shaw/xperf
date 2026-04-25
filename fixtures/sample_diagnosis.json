@@ -1,0 +1,20 @@
+{
+  "diagnosis_id": "baseline_perf_diagnosis",
+  "enabled_directions": ["scalar"],
+  "dominant_direction": "scalar",
+  "direction_scores": {"scalar": 0.82, "transfer": "not_enabled", "pipeline": "not_enabled", "tiling": "not_enabled", "layout": "not_enabled", "fusion": "not_enabled", "parallel": "not_enabled"},
+  "directions": {
+    "scalar": {
+      "bottleneck_type": "scalar_overhead",
+      "score": 0.82,
+      "metrics": {"total_est_cycles": 3100, "addr_calc_count": 380},
+      "regions": [{
+        "name": "calc_offset",
+        "score": 0.86,
+        "metrics": {"est_cycles": 1100, "addr_calc_count": 180},
+        "source_locations": [{"file": "op_kernel/sfa_mla.h", "line_start": 920, "line_end": 980}],
+        "candidate_actions": ["hoist_loop_invariant", "cache_common_offset"]
+      }]
+    }
+  }
+}

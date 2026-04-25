@@ -1,0 +1,9 @@
+{
+  "task_id": "diagnose_baseline_001",
+  "type": "diagnose",
+  "enabled_directions": ["scalar"],
+  "source_roots": ["fixtures/sample_repo/op_kernel"],
+  "entry_files": ["fixtures/sample_repo/op_kernel/sfa_mla.h"],
+  "benchmark_case": "long_seq_decode_case1",
+  "output_file": "artifacts/diagnosis/baseline_perf_diagnosis.json"
+}

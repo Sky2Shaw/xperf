@@ -1,0 +1,16 @@
+{
+  "patch_id": "patch_001",
+  "direction": "scalar",
+  "compile": "pass",
+  "correctness": {
+    "primary_case": "pass",
+    "guard_cases": {"small_seq_case": "pass", "tail_shape_case": "pass"}
+  },
+  "performance": {
+    "baseline_us": 138.2, "candidate_us": 132.0, "delta_pct": -4.5,
+    "repeat": 7, "warmup": 3, "metric": "p50_latency", "noise_level_pct": 1.1
+  },
+  "target_metric": {"name": "scalar_cycles", "static_delta_pct": -8.5, "profile_delta_pct": "not_profiled"},
+  "side_effects": {"transfer": "unknown", "pipeline": "unknown", "register_pressure": "unknown"},
+  "logs": {"compile_log": "x.log", "correctness_log": "y.log", "perf_log": "z.log"}
+}

@@ -1,0 +1,14 @@
+# Eval adapter config. Copy to config/eval_config.yaml and fill in real
+# Ascend toolchain commands. Allowed template variables:
+#   {worktree} {benchmark_case} {repeat} {warmup} {patch_id}
+
+compile_cmd: "make -C {worktree} BENCHMARK={benchmark_case}"
+correctness_cmd: "pytest {worktree}/tests/correctness -k {benchmark_case}"
+perf_cmd: "{worktree}/bench --case {benchmark_case} --repeat {repeat} --json"
+
+# How to extract the perf number from perf_cmd's stdout.
+perf_output_parser: "json"            # "json" or "regex"
+perf_output_field: "p50_us"           # used when parser=json
+perf_output_regex: "p50_us=([0-9.]+)" # used when parser=regex
+
+noise_threshold_pct: 2.0

@@ -1,0 +1,17 @@
+{
+  "direction": "scalar",
+  "enabled_in_v1": true,
+  "target_metrics": [
+    "scalar_cycles", "addr_calc_count", "branch_count",
+    "loop_ctrl_count", "sync_ctrl_count", "tail_guard_count"
+  ],
+  "allowed_actions": [
+    "hoist_loop_invariant", "cache_common_offset", "merge_guard",
+    "simplify_tail_check", "simplify_sync_sequence", "reduce_loop_ctrl",
+    "precompute_intrinsic_args"
+  ],
+  "forbidden_changes": [
+    "major_tiling_change", "major_layout_change",
+    "parallel_mapping_change", "algorithm_semantics_change"
+  ]
+}

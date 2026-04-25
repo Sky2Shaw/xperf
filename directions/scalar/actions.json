@@ -1,0 +1,59 @@
+{
+  "hoist_loop_invariant": {
+    "applies_when": ["addr_calc_count high", "expression loop invariant", "region inside hot loop"],
+    "expected_effect": {"addr_calc_count": "decrease", "scalar_cycles": "decrease"},
+    "risks": ["offset semantics changed", "tail path mismatch"],
+    "composability": "high"
+  },
+  "cache_common_offset": {
+    "applies_when": ["same offset expression repeated", "source region has repeated addr calc"],
+    "expected_effect": {"addr_calc_count": "decrease"},
+    "risks": ["cache variable lifetime too wide", "wrong branch-specific offset"],
+    "composability": "high"
+  },
+  "merge_guard": {
+    "applies_when": ["branch_count high", "tail_guard_count high"],
+    "expected_effect": {"branch_count": "decrease", "tail_guard_count": "decrease"},
+    "risks": ["boundary condition changed"],
+    "composability": "medium"
+  },
+  "simplify_tail_check": {
+    "applies_when": ["tail_guard_count high", "guard expression statically derivable"],
+    "expected_effect": {"tail_guard_count": "decrease", "branch_count": "decrease"},
+    "risks": ["boundary element missed"],
+    "composability": "medium"
+  },
+  "simplify_sync_sequence": {
+    "applies_when": ["sync_ctrl_count high", "no dependency switch between adjacent syncs"],
+    "expected_effect": {"sync_ctrl_count": "decrease"},
+    "risks": ["cross-stage event lost", "may change pipeline order"],
+    "composability": "low"
+  },
+  "reduce_loop_ctrl": {
+    "applies_when": ["loop_ctrl_count high", "loop bounds known"],
+    "expected_effect": {"loop_ctrl_count": "decrease", "scalar_cycles": "decrease"},
+    "risks": ["instruction cache pressure from unrolling", "tail loop missed"],
+    "composability": "high"
+  },
+  "precompute_intrinsic_args": {
+    "applies_when": [
+      "intrinsic_call_count high",
+      "scalar_arith_in_call_args present",
+      "aiv_scalar_ratio high or aic_scalar_ratio high",
+      "static scalar score does not explain profiled scalar pipe pressure",
+      "call site is in a hot loop or PreloadPipeline / main attention compute path"
+    ],
+    "expected_effect": {
+      "scalar_cycles": "decrease",
+      "aiv_scalar_ratio": "decrease",
+      "aic_scalar_ratio": "decrease",
+      "issue_stall_count": "decrease"
+    },
+    "risks": [
+      "register spill if too many local consts introduced per scope",
+      "live range widened across barrier/sync",
+      "subtle change in evaluation order if argument has side effect"
+    ],
+    "composability": "high"
+  }
+}
